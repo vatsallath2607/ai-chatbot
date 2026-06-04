@@ -49,7 +49,9 @@ export default function App() {
   useEffect(() => {
     if (!user) return;
 
-    const ws = new WebSocket("ws://localhost:8000/chat");
+    const ws = new WebSocket(
+  "wss://vatsallath-ai-chatbot-backend.hf.space/chat"
+);
     socketRef.current = ws;
 
     ws.onopen = () => setIsConnected(true);
@@ -91,7 +93,9 @@ export default function App() {
     const endpoint = isLogin ? "login" : "signup";
 
     try {
-      const res = await fetch(`http://localhost:8000/${endpoint}`, {
+      const res = await fetch(
+  `https://vatsallath-ai-chatbot-backend.hf.space/${endpoint}`,
+  {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(authForm)
