@@ -58,7 +58,10 @@ async def login(user: AuthModel):
 @app.websocket("/chat")
 async def chat(websocket: WebSocket):
     await websocket.accept()
-    client = OpenAI(base_url="https://api.groq.com/openai/v1")
+    client = OpenAI(
+    api_key=os.getenv("GROQ_API_KEY"),
+    base_url="https://api.groq.com/openai/v1"
+)
     try:
         while True:
             user_message = await websocket.receive_text()
